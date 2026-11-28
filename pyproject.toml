@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swynex-calc"
+version = "1.0.0"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = ["ruff", "pytest", "pytest-cov", "build"]
+
+[project.scripts]
+swynex-calc = "swynex_calc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=swynex_calc --cov-report=term-missing --cov-fail-under=90"

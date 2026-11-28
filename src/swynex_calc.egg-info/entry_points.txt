@@ -1,0 +1,2 @@
+[console_scripts]
+swynex-calc = swynex_calc.cli:main
